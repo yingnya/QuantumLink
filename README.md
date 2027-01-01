@@ -6,19 +6,22 @@
 
 **QuantStrato（量子平流）开发的手机与轻鸿蒙手表通用表单通信工具。**
 
-## 最新正式发布：QuantumLink Pro v1.1.5
+## 最新正式发布：QuantumLink Pro v1.1.6
 
-- **[下载 Android APK（v1.1.5）](https://github.com/yingnya/QuantumLink/releases/download/v1.1.5/QuantumLink-Pro-Android-v1.1.5-linkpro.apk)**
-- [Release 发布说明与其他下载](https://github.com/yingnya/QuantumLink/releases/tag/v1.1.5)
-- [下载对应完整源码 ZIP 与 Codex 交接文档](https://github.com/yingnya/QuantumLink/releases/download/v1.1.5/QuantumLink-Pro-Android-1.1.5-Codex-Handoff.zip)
+- **[下载 Android APK（v1.1.6）](https://github.com/yingnya/QuantumLink/releases/download/v1.1.6/QuantumLink-Pro-Android-v1.1.6-linkpro.apk)**
+- [Release 发布说明与其他下载](https://github.com/yingnya/QuantumLink/releases/tag/v1.1.6)
+- [下载对应完整源码 ZIP 与 Codex 交接文档](https://github.com/yingnya/QuantumLink/releases/download/v1.1.6/QuantumLink-Pro-Android-1.1.6-Codex-Handoff.zip)
 - [当前 Android 源码](pro/android/) · [详细接入及维护交接](pro/CODEX_HANDOFF.md)
 
 QuantumLink Pro 让手表开发者定义表单和生成协议二维码，Android 扫描后自动生成输入界面。应用可使用经典蓝牙 RFCOMM 认证与加密通道，双向收发数据；支持保存多个应用、独立身份和表单，按应用选择设备连接，不需要每个应用单独开发一个 Android 客户端。
 
+> [!IMPORTANT]
+> v1.1.6 修复应用列表同包名、不同应用名称时静默覆盖问题。不同真实包名的应用可独立保存；若两个手表测试应用使用同一个包名，不能同时安装，普通扫码不再更改原卡片或指纹。若确实更换应用，请从原卡片明确执行「更新应用 / 更新表单」并导入实际已安装的签名 HAP；若希望保留两个应用，请使用独立包名。最多保存64份协议，单表字段及二维码上限不变。
+
 ### 适用设备
 
 - Android 7.0/API 24 及以上（目标 SDK 34），需要系统蓝牙及相应权限。安装包名 `com.quantstrato.linkpro`，与普通版不同。
-- 手表为支持相应接口和应用的 Huawei Lite Wearable 圆屏设备，API6。开发者已反馈 WATCH GT3 真机测试 v1.1.5 完全成功；其他具体型号和系统版本仍需验证。
+- 手表为支持相应接口和应用的 Huawei Lite Wearable 圆屏设备，API6。开发者已反馈 WATCH GT3 真机测试 v1.1.5 完全成功（1.1.6 为目录保护修复，真机复验待进行）；其他具体型号和系统版本仍需验证。
 - 本次只发布 Android APK 和对应源码；不含已签个人 HAP、任何签名私钥或设备 Profile。
 
 ### Pro 功能
@@ -33,7 +36,7 @@ QuantumLink Pro 让手表开发者定义表单和生成协议二维码，Android
 ### 如何使用
 
 1. 系统蓝牙配对，打开手表上的相应应用同步页面并保持常亮。
-2. 扫描该应用的完整协议二维码；两个方向分别导入。手机最多保存五份协议，每份可用五张二维码。
+2. 扫描该应用的完整协议二维码；两个方向分别导入。手机最多保存64份协议（按包名归为独立卡片），每份可用五张二维码。
 3. 设备页选择应用→配置当前应用身份：选择实际安装的已签 HAP 或手填对应公开指纹。通常可在手机内部存储的 `haps` 文件夹查找，找不到应检查腕连安装后自动删除安装包选项；若已删除，重新构建签名并安装同一个新 HAP，再导入。
 4. 明确选择已配对手表。认证通过并收到匹配 `ql_hello_ack` 后，才发送表单或请求读取现值。正常 PIN 根据手表提示确认；不要重置手表。
 5. 用户可以在设置中开启自动测速；仅适配支持测速的应用，不支持可能拖慢连接速度。文件和读取整表等功能均为对端可选能力。
@@ -47,7 +50,7 @@ QuantumLink Pro 让手表开发者定义表单和生成协议二维码，Android
 - [原手表示例工程](watch/README.md)
 - [第三方开源说明](THIRD_PARTY_NOTICES.md) · [贡献者](CONTRIBUTORS.md)
 
-Pro 构建：JDK17、Gradle8.10.2、AGP8.6.1、Android SDK34，`gradle -p pro/android :app:assembleDebug`。已验证 193 项 host/UI 检查；详见交接文档，真实设备测试与主机测试应分别标明。签名安装包的 SHA-256：`70db1f893f1d05fa519970d9ea5fdde1707d398bf790e7f0113a0aab4a5976df`。源码 ZIP SHA-256：`75ca465308321680ce7c023f1b4d70f47a94f64af89582f2ce2d4cdbe6a7bea2`。
+Pro 构建：JDK17、Gradle8.10.2、AGP8.6.1、Android SDK34，`gradle -p pro/android :app:assembleDebug`。已验证 210 项 host/UI 检查（原193项+17项目录保护）；详见交接文档，真实设备测试与主机测试应分别标明。签名安装包的 SHA-256：`b34ba0b276dcb27cedd8ad30aec488f06d0b82ab95a9cef7fc6868a5c28c30ec`。源码 ZIP SHA-256：`268749aaf6a47907d343e3aea1782fdfb0089777496552e0f3bc74983268e0ec`。
 
 ## 开源许可证
 

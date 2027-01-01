@@ -54,6 +54,7 @@ public final class MainActivity extends AppCompatActivity {
     private long lastUpdateCheck;
     private FormLibrary.Entry updateOriginal;
     private String stagedFingerprint;
+    private boolean reusedIdentityForUpdate;
     private final QrParts updateQr = new QrParts();
     private String hapTarget;
     private boolean hapForUpdate;
@@ -221,7 +222,7 @@ public final class MainActivity extends AppCompatActivity {
         settingsPage.addView(helper("仅适配支持测速的应用；如应用不支持，可能会拖慢连接速度。"));
         speedStatus = label("当前连接尚未测速", 14);
         settingsPage.addView(speedStatus);
-        settingsPage.addView(sectionTitle("关于 QuantumLink Pro", "面向手表应用的开放互联工具。当前版本 1.1.5"));
+        settingsPage.addView(sectionTitle("关于 QuantumLink Pro", "面向手表应用的开放互联工具。当前版本 1.1.6"));
         githubStatus=label("尚未检查更新",14);settingsPage.addView(githubStatus);
         githubCheck=button("检查 GitHub 更新",()->checkGithub(true));settingsPage.addView(githubCheck);
         settingsPage.addView(button("使用前必读！！！",()->showGuide(false)));
@@ -276,7 +277,7 @@ public final class MainActivity extends AppCompatActivity {
         checkingUpdate=true;lastUpdateCheck=now;githubCheck.setEnabled(false);
         githubStatus.setText("正在检查 GitHub 发布版本…");
         new Thread(()->{
-            GithubUpdate.Result result=GithubUpdate.fetch("1.1.5");
+            GithubUpdate.Result result=GithubUpdate.fetch("1.1.6");
             main.post(()->{
                 if(destroyed)return;
                 checkingUpdate=false;githubCheck.setEnabled(true);
@@ -338,7 +339,9 @@ public final class MainActivity extends AppCompatActivity {
                 importStatus.setText(qrParts.progress());
                 return;
             }
-            FormLibrary.Entry imported = library.importCode(joined);
+            Schema incoming = Schema.parse(joined);
+            FormLibrary.Entry imported = library.importCode(joined,
+                    preferences.getString(AppState.displayNameKey(incoming.app),""));
             if (imported.schema.hasAppName) preferences.edit()
                     .putString(AppState.displayNameKey(imported.schema.app), imported.schema.appName).apply();
             selectForm(imported);
@@ -711,7 +714,7 @@ public final class MainActivity extends AppCompatActivity {
                 else if(index==1)manualIdentity(app,updating);
                 else {
                     String current=preferences.getString(fingerprintKey(app),"");
-                    try{new PeerIdentity(app,current);identityChosen(app,current,true);}
+                    try{new PeerIdentity(app,current);reusedIdentityForUpdate=true;identityChosen(app,current,true);}
                     catch(Exception e){cancelUpdate("尚未配置有效指纹，请先导入 HAP");}
                 }
             }).setNegativeButton("取消",(d,w)->{if(updating)cancelUpdate("已取消更新，原配置保留");})
@@ -772,7 +775,7 @@ public final class MainActivity extends AppCompatActivity {
     private void beginUpdate(){
         if(selected==null)return;
         if(updateOriginal!=null){cancelUpdate("已取消上次更新，原配置保留");}
-        updateOriginal=selected;stagedFingerprint=null;updateQr.reset();
+        updateOriginal=selected;stagedFingerprint=null;reusedIdentityForUpdate=false;updateQr.reset();
         chooseIdentity(selected.schema.app,true);
     }
     private void cancelUpdate(String reason){
@@ -790,10 +793,16 @@ public final class MainActivity extends AppCompatActivity {
                     .setOnCancelListener(d->cancelUpdate("已取消更新，原配置保留")).show();return;
             }
             Schema next=Schema.parse(joined);
+            boolean renamed=library.nameConflict(next,preferences.getString(AppState.displayNameKey(next.app),""));
+            if(renamed && reusedIdentityForUpdate)
+                throw new IllegalArgumentException("同包名但应用名称不同，请重新开始更新，导入实际已签名 HAP 或手动核对新指纹；原配置保留。");
             FormLibrary staged=library.replacement(old,joined);
             String fp=stagedFingerprint;
             new MaterialAlertDialogBuilder(this).setTitle("确认更新 "+displayName(old.schema.app))
-                .setMessage("新版协议："+next.name+" · "+next.fields.size()+" 项。仅在确认后更新当前配置。同一签名身份下兼容字段会保留；不同身份不会复用旧凭证或草稿。")
+                .setMessage("新版协议："+next.name+" · "+next.fields.size()+" 项。仅在确认后更新当前配置。"
+                    +(renamed
+                    ?"\n此二维码应用名称不同，但包名相同；确认后将更改当前卡片，不能创建独立应用。请确保手表已安装正确的 HAP，并重新核对指纹。相同签名下原表单兼容字段仍会保留，发送前请核对。其他协议请核对后更新；不会自动删除其他应用或它们的草稿。"
+                    :"同一签名身份下兼容字段会保留；不同身份不会复用旧凭证或草稿。"))
                 .setPositiveButton("更新",(d,w)->commitUpdate(old,staged,fp))
                 .setNegativeButton("取消",(d,w)->cancelUpdate("已取消更新，原配置保留"))
                 .setOnCancelListener(d->cancelUpdate("已取消更新，原配置保留")).show();

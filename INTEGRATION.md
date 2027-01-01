@@ -1,3 +1,5 @@
+> Pro v1.1.6：目录容量64份协议，真实不同包名应用分别成卡片；同包名不同显式 appName 的普通扫描将拒绝且保留原配置，明确更新才可更换。认证、传输和表单线协议与1.1.5不变。
+
 # QuantumLink Pro v1.1.5 表单接入协议
 
 > 最新 Android 工程见 [pro/android](pro/android/)，完整现行规格、测试及源码交接见 [CODEX_HANDOFF.md](pro/CODEX_HANDOFF.md)。Release: [v1.1.5](https://github.com/yingnya/QuantumLink/releases/tag/v1.1.5)。当前 `watch/` 是历史 0.3.0 示例，不是 Pro 1.1.5 的全功能表端；以下扩展须接入方实际实现，不能仅修改二维码声明。

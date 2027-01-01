@@ -83,12 +83,12 @@ public final class SchemaSmoke {
         check(library.importCode(old.code.replace("天气", "气象")).schema.name.equals("气象"));
         try {
             library.importCode(code);
-            throw new AssertionError("Sixth form accepted");
+            throw new AssertionError("Over-limit form accepted");
         } catch (JSONException expected) {
-            check(library.size() == 5);
+            check(library.size() == FormLibrary.LIMIT);
         }
         FormLibrary restored = new FormLibrary(library.save());
-        check(restored.size() == 5 && restored.get(0).schema.name.equals("气象"));
+        check(restored.size() == FormLibrary.LIMIT && restored.get(0).schema.name.equals("气象"));
         restored.remove(restored.get(0));
         check(restored.importCode(code).schema.type.equals("weather.update"));
     }

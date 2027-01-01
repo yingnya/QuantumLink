@@ -26,4 +26,4 @@ check("githubProject.setIconResource(R.drawable.ic_github)" in S and "githubProj
 check(S.index("devicePage.addView(connect);")<S.index("连接时请打开手表应用的同步页面，并保持该页面常亮显示。")<S.index('connection = label("手表未连接"'),"device helper below connection action")
 check(S.index("settingsPage.addView(autoSpeed);")<S.index("仅适配支持测速的应用；如应用不支持，可能会拖慢连接速度。")<S.index('speedStatus = label("当前连接尚未测速"'),"speed warning below automatic speed switch")
 check('hint=label(text,12)' in S,"muted helper text uses 12sp")
-check("versionCode 11" in GRADLE and "versionName '1.1.5'" in GRADLE and 'GithubUpdate.fetch("1.1.5")' in S,"version identity and update check agree")
+check("versionCode 14" in GRADLE and "versionName '1.1.6'" in GRADLE and 'GithubUpdate.fetch("1.1.6")' in S,"version identity and update check agree")

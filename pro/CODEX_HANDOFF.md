@@ -1,8 +1,8 @@
-# QuantumLink Pro Android · Codex 交接（1.1.5 / 2027-01-01）
+# QuantumLink Pro Android · Codex 交接（1.1.6 / 2027-01-01）
 
 ## 0. 先读：版本与保留事项
 
-当前源码就是 QuantumLink Pro **1.1.5，versionCode 11** 的完整 Android 工程。设备真实安装 applicationId 为 `com.quantstrato.linkpro`，Java namespace 为 `com.quantstrato.quantumlink`，应用名 QuantumLink Pro，minSdk 24（Android 7.0），targetSdk/compileSdk 34。Android Pro 与普通 QuantumLink 安装数据分离，**但既有 WearEngine 逻辑手机身份必须保留**（见下文 `PeerIdentity.java`），不能随 Android applicationId 自由改动。测试设备为 Huawei WATCH GT3、Lite Wearable API6 圆屏。其他设备尚需真实验证。
+当前源码就是 QuantumLink Pro **1.1.6，versionCode 14** 的完整 Android 工程。设备真实安装 applicationId 为 `com.quantstrato.linkpro`，Java namespace 为 `com.quantstrato.quantumlink`，应用名 QuantumLink Pro，minSdk 24（Android 7.0），targetSdk/compileSdk 34。Android Pro 与普通 QuantumLink 安装数据分离，**但既有 WearEngine 逻辑手机身份必须保留**（见下文 `PeerIdentity.java`），不能随 Android applicationId 自由改动。测试设备为 Huawei WATCH GT3、Lite Wearable API6 圆屏。其他设备尚需真实验证。
 
 **用户约束：功能/UI 修改不能擅自改通信与认证。** 用户在 Reader 项目曾花一整晚排查传输，要求保留已经在真机成功的通信方案。同样对本工程，除用户明确批准的协议扩展（整表获取等）外，不改 RFCOMM、HiChain、AES、底层 TLV、帧/重传、身份路由、业务确认条件，不自动重置手表、不清其他应用凭据。不要以增加蓝牙传输速度为理由重写。对新需求尽量先读取现有实现与此文档，写小步回归，保持可退回的版本。
 
@@ -150,3 +150,11 @@ python3 tests/pro/verify-ui-115.py
 4. **持久化**：Reader历史曾遇 terminal commit_timeout:-2、catalog_start_schedule:-2。减小分片虽有助传输但不能修复业务存储回调时序。成功经验是小块明确确认、整个业务数据读回核验后最终成功；同一最后片重传不可重复写入。断线不代表写入失败，重连先核查。QuantumLink 的分片128B是独立应用层协议；不要把 Reader 的256-byte r_data 或 r_done 直接移植到此链路。一场业务表单一次整表提交，不能拆成多个独立应用或半条急救卡。
 5. **界面与数据**：用户要求卡片显示真实人类名称、实际包名和最近成功同步时间；点击卡片应进上次表单而不是每次重扫或自动提交。用户要求泛用模板，所有标题/按钮从协议 name/appName，不写死医疗例子。勾选清除/更新/身份改变前保护用户本机数据；不能因扫描失败清空旧配置。
 6. **升级/发布**：每次只改明确用户需求，保留余下文件哈希，保存完整可重编源码与交接；GitHub release 无实际 APK 就不能称最新版可下载。不得上传已签个人测试HAP、私钥、Profile/UDID、用户资料或本地密钥文件。没有明确授权不要发布。本包仅 Android 源码和合成测试，真实设备由用户测试。
+
+## 1.1.6 卡片目录数据保护修复
+
+- 真实安装包名不同的应用按独立卡片保存，即使消息类型、方向一致；原来已支持。本次修复同包名、不同显式 appName 的二维码会覆盖卡片名称/同类型表单的问题。普通扫描发生名称冲突时先拒绝、保持目录、指纹、草稿不变。实际同一手表只能安装一个相同包名的应用；独立应用请构建不同包名。
+- 确实更换应用时，从旧卡片「更新应用 / 更新表单」明确导入实际已安装的签名 HAP 或手填对应指纹，再扫码并确认。名称冲突时不能仅选旧指纹沿用。不会自动删除其他应用或其他协议。原有签名相同情况下兼容字段迁移规则仍保留，发送前核对内容。
+- 协议目录容量从5份增至64份，每份仍最多15个字段、5张二维码；容量按协议而非卡片数。已有的偏好键、认证隔离和所有传输协议不变。无法解析的未来版本目录项不展示、不执行、保留原始字符串；稳定版不应因保存其他应用而删除未知的未来协议。
+- 原稳定版193项 host/UI 回归 + 新增17项目录保护测试均通过。新测试：`bash tests/pro/run-116.sh /path/to/org.json.jar`。真实 Gradle 31项任务成功。APK v2/v3 原签名校验、对齐及CRC通过；本次修复尚需Android/GT3真机交互复验。
+- 本源码仅基于公开稳定1.1.5。未混入任何独立实验分支的代码或资源。版本号1.1.6、versionCode14用于兼容此前可能安装过更高构建号的测试版。
