@@ -6,51 +6,48 @@
 
 **QuantStrato（量子平流）开发的手机与轻鸿蒙手表通用表单通信工具。**
 
-QuantumLink 让开发者在手表端定义表单、生成协议二维码，Android 端扫码后自动生成对应的输入界面，无需为每个手表应用单独开发一个手机客户端。数据经经典蓝牙 RFCOMM、认证与加密通道传输；支持手机向手表发送表单，以及手表主动向手机发送数据。
+## 最新正式发布：QuantumLink Pro v1.1.5
 
-- [下载与版本发布](https://github.com/yingnya/QuantumLink/releases)
-- [开发者接入指南](INTEGRATION.md)
-- [手表端示例工程说明](watch/README.md)
-- [第三方开源项目与许可证](THIRD_PARTY_NOTICES.md)
-- [贡献者名单](CONTRIBUTORS.md)
+- **[下载 Android APK（v1.1.5）](https://github.com/yingnya/QuantumLink/releases/download/v1.1.5/QuantumLink-Pro-Android-v1.1.5-linkpro.apk)**
+- [Release 发布说明与其他下载](https://github.com/yingnya/QuantumLink/releases/tag/v1.1.5)
+- [下载对应完整源码 ZIP 与 Codex 交接文档](https://github.com/yingnya/QuantumLink/releases/download/v1.1.5/QuantumLink-Pro-Android-1.1.5-Codex-Handoff.zip)
+- [当前 Android 源码](pro/android/) · [详细接入及维护交接](pro/CODEX_HANDOFF.md)
 
-## 适用设备及当前版本
+QuantumLink Pro 让手表开发者定义表单和生成协议二维码，Android 扫描后自动生成输入界面。应用可使用经典蓝牙 RFCOMM 认证与加密通道，双向收发数据；支持保存多个应用、独立身份和表单，按应用选择设备连接，不需要每个应用单独开发一个 Android 客户端。
 
-- 手机：Android 7.0（API 24）及以上，需要可用的蓝牙与相应权限。
-- 手表：Huawei Lite Wearable API 6，面向支持对应应用及通信接口的圆屏设备。WATCH GT3 已进行双端真机测试，其他型号须单独验证。
-- 本仓库当前公开工程：Android 1.0.0、手表示例 0.3.0。开发中的其他测试版功能、表单容量与界面可能不同，请以对应版本源码及发布说明为准。
+### 适用设备
 
-## 通信协议概览
+- Android 7.0/API 24 及以上（目标 SDK 34），需要系统蓝牙及相应权限。安装包名 `com.quantstrato.linkpro`，与普通版不同。
+- 手表为支持相应接口和应用的 Huawei Lite Wearable 圆屏设备，API6。开发者已反馈 WATCH GT3 真机测试 v1.1.5 完全成功；其他具体型号和系统版本仍需验证。
+- 本次只发布 Android APK 和对应源码；不含已签个人 HAP、任何签名私钥或设备 Profile。
 
-1. 手表应用生成包含应用名称、包名、方向、消息类型、字段定义的表单二维码（`QL1` 或分片 `QLP1`）。
-2. 手机扫描完整协议，将应用与独立签名公钥指纹关联并保存。
-3. 手机连接已配对手表，经 LinkParams 与 HiChain 认证建立加密通信通道，完成 Ping/Pong 与应用层 `ql_hello` / `ql_hello_ack`。
-4. 手机或手表发送 `ql_part`，接收端通过 `ql_part_ack` 逐片回执。收到完整消息后进行字段校验，业务保存成功才确认。
-5. 发送与接收使用独立的方向定义，接入应用可自行定义表单字段与业务处理。
+### Pro 功能
 
-具体 JSON 格式、二维码编码、分片大小、回执、超时重试、开发者接入示例见 [表单接入及通信协议 v2](INTEGRATION.md)。请勿公开签名私钥、调试 Profile 或设备凭据。
+- 扫描协议二维码：支持 v1/v2/v3，动态表单最多15字段，最多5张分片二维码（每片125 UTF-8 B，合计625B描述预算）。
+- 双向表单、实际 JSON 字节预算；旧接收端默认900B，明确声明并真实支持的接收端最多2048B。获取整表需对端实现 `ql_form_get`，旧版响应超时不会覆盖手机编辑内容。
+- 应用卡片记录应用名、包名、独立身份及最近成功同步时间；手动保存草稿，切换应用不会自动发送。
+- 从实际已签 HAP 本地解析应用包名和签名公钥，或手动配置有效指纹；**无需登录华为开发者账号**。
+- 应用/表单更新先扫描与校验然后确认保存；旧配置及不同签名的凭据隔离。文件、测速需手表端支持相应能力。
+- 竖屏扫码、GitHub 最新版本检查，不自动安装。设备图标为圆盘，设置为齿轮。
 
-## 双端测试
+### 如何使用
 
-1. 安装 Android APK。用已有 Dot 流程构建并为测试设备签名 `watch/`，安装到手表。HAP 的 bundleName 是 `com.quantstrato.linkschemademo`，Android APK 的应用 ID 是 `com.quantstrato.quantumlink`。
-2. 手机与手表完成系统蓝牙配对。打开手表上的 Quantum Link。点击表单名切换备忘录、待办与备忘录发送协议，点击二维码或「下一张」翻页。
-3. 手机点击「扫描协议二维码」，把当前表单的码全部扫入。也可以粘贴完整 `QL1:` 文本或逐张粘贴 `QLP1:` 文本。手机最多保存 5 份表单，每份表单最多占 5 张码。手表发送、接收协议分别扫码导入。重新扫描同一应用和消息类型可更新定义。
-4. 在手机选择「设置手表应用指纹」，粘贴与你安装的 HAP 签名匹配的公开指纹。用开发者提供的值，或从 HAP 签名 Profile 所用的应用签名证书计算。手机按目标包名记住指纹。
+1. 系统蓝牙配对，打开手表上的相应应用同步页面并保持常亮。
+2. 扫描该应用的完整协议二维码；两个方向分别导入。手机最多保存五份协议，每份可用五张二维码。
+3. 设备页选择应用→配置当前应用身份：选择实际安装的已签 HAP 或手填对应公开指纹。通常可在手机内部存储的 `haps` 文件夹查找，找不到应检查腕连安装后自动删除安装包选项；若已删除，重新构建签名并安装同一个新 HAP，再导入。
+4. 明确选择已配对手表。认证通过并收到匹配 `ql_hello_ack` 后，才发送表单或请求读取现值。正常 PIN 根据手表提示确认；不要重置手表。
+5. 用户可以在设置中开启自动测速；仅适配支持测速的应用，不支持可能拖慢连接速度。文件和读取整表等功能均为对端可选能力。
 
-   ```sh
-   python3 tools/watch-fingerprint.py com.quantstrato.linkschemademo app-signing.cer
-   ```
+## 源码与接入
 
-5. 点击「连接已配对的手表」并选择目标设备。手机版依次执行 Reader 的 LinkParams、HiChain 认证、Ping/Pong，然后确认表单应用响应。若表上出现正常配对确认，可按设备提示完成。显示「手表应用已就绪」后填写并发送，核对手机的「手表已确认收到」和手表分页显示的各字段。
+当前对应正式版本 Android 工程位于 **[pro/android/](pro/android/)**。仓库根部原 `android/`（1.0.0）、`watch/`（0.3.0）、原测试和历史开发资料保留为旧示例。旧表端示例不是最新版 Pro 的完整配套实现，不自动获得15字段、2048B、整表读取、文件或测速能力；请按实际示例代码验证。
 
-重复连接可以使用 Quantum Link 自己保存的设备凭据。认证拒绝时，界面允许明确确认后清除该设备在 Quantum Link 内的凭据并重连。手表示例保存最近一条接收的备忘录，打开后长按内容可选择发送到手机。手机保存每个应用最近收到的一条数据。
+- [Pro 接入与协议说明](INTEGRATION.md)（含与旧表端的兼容限制）
+- [Pro 详细源码、编译、协议及故障排查](pro/CODEX_HANDOFF.md)
+- [原手表示例工程](watch/README.md)
+- [第三方开源说明](THIRD_PARTY_NOTICES.md) · [贡献者](CONTRIBUTORS.md)
 
-## 源码构建
-
-- Android 位于 `android/`，使用 JDK 17、Gradle 8.10.2、AGP 8.6.1 和 Android SDK 34。执行 `gradle -p android :app:assembleDebug`。
-- 手表位于 `watch/`，使用 Lite Wearable API 6 和匹配 bundleName、设备的签名 Profile。见 [手表工程说明](watch/README.md)。
-- 第三方手表应用按 [开发者接入指南](INTEGRATION.md) 制作二维码和接收表单。表单描述由二维码提供，接入新表单无需改手机源码。
-- 宿主机验证在项目根目录执行 `tests/run.sh /path/to/org.json.jar`。需要 JDK、Node.js、Python 3、`qrencode` 与 `zbarimg`。测试包含二维码内容的实际编码和解码、Java 表单校验和分片、表端 JS 拼接及业务回执，以及 WearEngine / FeatureAbility 的模拟订阅。
+Pro 构建：JDK17、Gradle8.10.2、AGP8.6.1、Android SDK34，`gradle -p pro/android :app:assembleDebug`。已验证 193 项 host/UI 检查；详见交接文档，真实设备测试与主机测试应分别标明。签名安装包的 SHA-256：`70db1f893f1d05fa519970d9ea5fdde1707d398bf790e7f0113a0aab4a5976df`。源码 ZIP SHA-256：`75ca465308321680ce7c023f1b4d70f47a94f64af89582f2ce2d4cdbe6a7bea2`。
 
 ## 开源许可证
 

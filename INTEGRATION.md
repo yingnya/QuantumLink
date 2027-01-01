@@ -1,3 +1,24 @@
+# QuantumLink Pro v1.1.5 表单接入协议
+
+> 最新 Android 工程见 [pro/android](pro/android/)，完整现行规格、测试及源码交接见 [CODEX_HANDOFF.md](pro/CODEX_HANDOFF.md)。Release: [v1.1.5](https://github.com/yingnya/QuantumLink/releases/tag/v1.1.5)。当前 `watch/` 是历史 0.3.0 示例，不是 Pro 1.1.5 的全功能表端；以下扩展须接入方实际实现，不能仅修改二维码声明。
+
+## 当前兼容范围
+
+- v1（默认 receive）、v2（appName 与 direction）、v3（receive 的可选 `features:["file"]`），`app` 是手表实际 bundleName，`appName` 是人类应用名，`name` 是表单名；`direction:receive` 表示手表接收/手机发送，`send` 表示手表发送/手机接收。
+- 字段数1–15，s 字符串声明≤2048 UTF-16单位，i 整数、b 布尔、e 单选。普通 s 非空，`medical.card` 允许全键存在但未知值留空。手机号等业务规则由表单和接入方确定。手机最多保存5份协议，不是5个字段。
+- `QL1:` 直接文本≤1024B；`QLP1:<group>:<index>:<count>:<payload>` 2–5张，payload 每片≤125 UTF-8B，完整描述≤625B（含 QL1）。group 是完整 QL1 文本 SHA-256 前16小写hex，index 从1开始；按 Unicode 码点切割。支持乱序/重复片及完整哈希验证；不要假定任何15字段描述都塞得进五张。
+- 运行时消息与二维码是两个容量：默认整条序列化 JSON≤900 UTF-8B，接收端**声明并确实实现** `maxBytes:128–2048` 才能使用更大容量，按实际序列化完整字节而非字段声明上限求和。每片字符串≤128B不拆码点，最多 ceil(maxBytes/125) 片（900→8，1200→10，2048→17），外层序列化 frame≤900B。
+- 手表使用实际已签 HAP。手机在本地读取真实签名证书的 P-256 未压缩公钥点，目标身份为 `app_Base64(65B public EC point)`，不是证书 SHA256。无需登录开发者 ID。保留已有逻辑手机 P2P 地址 `com.quantstrato.quantumlink` 和公开逻辑指纹（下文历史注册段），不可误将新 Android applicationId `com.quantstrato.linkpro` 用作表端逻辑目标。
+- 手机系统蓝牙已配对、HiChain认证、加密框架、Ping/Pong、匹配 `ql_hello_ack` 应用后才允许业务。所有传输使用原 `ql_part` / `ql_part_ack`；id 正整数（JS 安全整数范围），片号从0开始、匹配 id/i 和布尔 ok。每片3秒，总3次发送，拒绝即停。最终 ACK 应按接收端业务意义确认；必须保存的表单应先持久化/读回，再返回最后一片 ok:true。底层、前序 ACK 均非持久化凭据。重复最终片仅回原结果，不重复写入。
+- Pro 1.1.3+ 显式读取整表：已认证且空闲时发 `{"t":"ql_form_get","id":9876,"app":"com.example.watch","type":"note.record"}`。支持的表端读取当前已持久化记录（不写），用原 ql_part 分片返回同 id 的完整 `{"t":"note.record","id":9876,"data":{...}}`，也可 `ql_form_error` 同 id。错身份/类型/ID拒绝；手机完整验证后让用户确认是否填入编辑，不会自动保存或发回。旧表端20秒无回复提示不支持，保持原编辑。
+- v3 文件能力与 qlf_ 系列、测速 qls_ 系列必须由对应应用实现。详细格式及存储失败、超时、断线策略见[第4–7节](pro/CODEX_HANDOFF.md)。保持手表对应同步页面常亮；不要盲目开启不支持的测速或提高旧表端上限。
+
+---
+
+## 以下为历史 QuantumLink 0.3.0 示例接入（旧代码/旧上限）
+
+这些说明留作原 `watch/` 工程参考；其中 8字段/120 UTF16/900B 为旧示例约束，不能与新版 Pro 的弹性扩展混淆。原示例文件、保存确认、二维码和测试保留不改；真正业务持久化必须等存储成功才能返回最终 ACK。
+
 # Quantum Link 表单接入 v2
 
 ## 注册手表应用
