@@ -1,6 +1,34 @@
 # QuantumLink
 
-Quantum Link 是独立 Android 应用，配套测试端面向 Huawei WATCH GT3（Lite Wearable API 6）。手表显示表单二维码，手机扫码生成输入界面，填完后通过经典蓝牙 RFCOMM 发送。手表也可将一条备忘录发送给手机，接收方校验并确认后发送方显示结果。
+![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue)
+![Android: 7.0+](https://img.shields.io/badge/Android-7.0%2B-green)
+![Lite Wearable: API 6](https://img.shields.io/badge/Lite%20Wearable-API%206-blue)
+
+**QuantStrato（量子平流）开发的手机与轻鸿蒙手表通用表单通信工具。**
+
+QuantumLink 让开发者在手表端定义表单、生成协议二维码，Android 端扫码后自动生成对应的输入界面，无需为每个手表应用单独开发一个手机客户端。数据经经典蓝牙 RFCOMM、认证与加密通道传输；支持手机向手表发送表单，以及手表主动向手机发送数据。
+
+- [下载与版本发布](https://github.com/yingnya/QuantumLink/releases)
+- [开发者接入指南](INTEGRATION.md)
+- [手表端示例工程说明](watch/README.md)
+- [第三方开源项目与许可证](THIRD_PARTY_NOTICES.md)
+- [贡献者名单](CONTRIBUTORS.md)
+
+## 适用设备及当前版本
+
+- 手机：Android 7.0（API 24）及以上，需要可用的蓝牙与相应权限。
+- 手表：Huawei Lite Wearable API 6，面向支持对应应用及通信接口的圆屏设备。WATCH GT3 已进行双端真机测试，其他型号须单独验证。
+- 本仓库当前公开工程：Android 1.0.0、手表示例 0.3.0。开发中的其他测试版功能、表单容量与界面可能不同，请以对应版本源码及发布说明为准。
+
+## 通信协议概览
+
+1. 手表应用生成包含应用名称、包名、方向、消息类型、字段定义的表单二维码（`QL1` 或分片 `QLP1`）。
+2. 手机扫描完整协议，将应用与独立签名公钥指纹关联并保存。
+3. 手机连接已配对手表，经 LinkParams 与 HiChain 认证建立加密通信通道，完成 Ping/Pong 与应用层 `ql_hello` / `ql_hello_ack`。
+4. 手机或手表发送 `ql_part`，接收端通过 `ql_part_ack` 逐片回执。收到完整消息后进行字段校验，业务保存成功才确认。
+5. 发送与接收使用独立的方向定义，接入应用可自行定义表单字段与业务处理。
+
+具体 JSON 格式、二维码编码、分片大小、回执、超时重试、开发者接入示例见 [表单接入及通信协议 v2](INTEGRATION.md)。请勿公开签名私钥、调试 Profile 或设备凭据。
 
 ## 双端测试
 
@@ -23,3 +51,21 @@ Quantum Link 是独立 Android 应用，配套测试端面向 Huawei WATCH GT3�
 - 手表位于 `watch/`，使用 Lite Wearable API 6 和匹配 bundleName、设备的签名 Profile。见 [手表工程说明](watch/README.md)。
 - 第三方手表应用按 [开发者接入指南](INTEGRATION.md) 制作二维码和接收表单。表单描述由二维码提供，接入新表单无需改手机源码。
 - 宿主机验证在项目根目录执行 `tests/run.sh /path/to/org.json.jar`。需要 JDK、Node.js、Python 3、`qrencode` 与 `zbarimg`。测试包含二维码内容的实际编码和解码、Java 表单校验和分片、表端 JS 拼接及业务回执，以及 WearEngine / FeatureAbility 的模拟订阅。
+
+## 开源许可证
+
+本项目按 [GNU AGPL-3.0](LICENSE) 开源，包括本仓库的手机与手表示例工程。第三方依赖保留各自许可证和版权声明。
+
+## 引用与致谢
+
+蓝牙通信与认证实现复用了 [QuantumReader](https://github.com/yingnya/QuantumReader) 的相关代码（AGPL-3.0），并感谢 [HuaSideload](https://github.com/burak4arslan/huawei-watch-sideload-ios) 与 [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge)（均为 AGPL-3.0）提供的上游研究及开源实现。界面和扫码组件使用 Material Components、ZXing Android Embedded。
+
+完整用途、参考版本和依赖许可证见 [第三方开源声明](THIRD_PARTY_NOTICES.md)。
+
+## 贡献者
+
+- [QuantStrato（@yingnya）](https://github.com/yingnya)：开发与维护。
+- [GitHub 贡献者名单](https://github.com/yingnya/QuantumLink/graphs/contributors)
+- [站外贡献者与上游致谢](CONTRIBUTORS.md)
+
+欢迎提交 [Issue](https://github.com/yingnya/QuantumLink/issues) 和 [Pull Request](https://github.com/yingnya/QuantumLink/pulls)。
