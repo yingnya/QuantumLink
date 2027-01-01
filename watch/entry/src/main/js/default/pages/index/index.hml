@@ -1,0 +1,26 @@
+<div class="page">
+  <div class="panel" if="{{qrVisible}}">
+    <text class="name" onclick="nextProtocol">{{protocolName}}</text>
+    <div class="quiet" onclick="nextQr">
+      <qrcode class="qr" type="rect" value="{{qr}}"></qrcode>
+    </div>
+    <text class="action" if="{{canFlip}}" onclick="nextQr">{{qrStatus}} · 下一张</text>
+    <text class="status">{{status}}</text>
+    <text class="action" if="{{memoAvailable}}" onclick="openMemo">打开备忘录</text>
+    <text class="action" if="{{hasResult}}" onclick="lastResult">查看收到的表单</text>
+  </div>
+  <div class="panel" if="{{resultVisible}}">
+    <text class="name">{{resultName}}</text>
+    <text class="status">{{status}} · {{resultPosition}}</text>
+    <div class="result" onlongpress="memoMenu">
+      <text class="resultLine">{{row1}}</text>
+      <text class="resultLine">{{row2}}</text>
+      <text class="resultLine">{{row3}}</text>
+      <text class="resultLine">{{row4}}</text>
+    </div>
+    <text class="action" if="{{canFlipResult}}" onclick="nextResult">下一页</text>
+    <text class="action" if="{{menuVisible}}" onclick="sendMemo">发送到手机</text>
+    <text class="action" if="{{menuVisible}}" onclick="closeMenu">关闭菜单</text>
+    <text class="action" onclick="backToQr">返回二维码</text>
+  </div>
+</div>

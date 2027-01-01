@@ -1,0 +1,1 @@
+{"v":2,"app":"com.quantstrato.linkschemademo","name":"备忘录","type":"memo.create","fields":[["title","标题","s",32],["body","正文","s",120]],"appName":"Quantum Link 测试","direction":"receive"}
