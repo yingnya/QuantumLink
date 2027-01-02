@@ -10,7 +10,7 @@ import javax.net.ssl.HttpsURLConnection;
 import org.json.*;
 
 final class DlcCatalog {
-    static final String HOST = "2.0.1", ENGINE = "1.0.0";
+    static final String HOST = "2.0.2", ENGINE = "1.0.0";
     static final String ROOT = "https://github.com/yingnya/QuantumLink/releases/download/";
     static final String INDEX = ROOT + "dlc-index/index.json";
     final PublicKey key;

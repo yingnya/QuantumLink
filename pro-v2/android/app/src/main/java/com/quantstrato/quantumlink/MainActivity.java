@@ -6,6 +6,10 @@ import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothManager;
 import android.content.SharedPreferences;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
+import android.content.ClipboardManager;
+import android.content.ClipData;
+import android.widget.Toast;
 import android.net.Uri;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
@@ -150,9 +154,7 @@ public final class MainActivity extends AppCompatActivity {
                 .setIcon(com.quantstrato.quantumlink.R.drawable.ic_github)
                 .setShowAsAction(android.view.MenuItem.SHOW_AS_ACTION_ALWAYS);
         toolbar.setOnMenuItemClickListener(item -> {
-            Intent browser = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://github.com/yingnya/QuantumLink"));
-            if (browser.resolveActivity(getPackageManager()) != null) startActivity(browser);
+            openGithubLink(GithubUpdate.REPO);
             return true;
         });
         root.addView(toolbar, new LinearLayout.LayoutParams(-1, dp(56)));
@@ -226,15 +228,13 @@ public final class MainActivity extends AppCompatActivity {
         settingsPage.addView(helper("仅适配支持测速的应用；如应用不支持，可能会拖慢连接速度。"));
         speedStatus = label("当前连接尚未测速", 14);
         settingsPage.addView(speedStatus);
-        settingsPage.addView(sectionTitle("关于 QuantumLink Pro", "面向手表应用的开放互联工具。当前版本 2.0.1"));
+        settingsPage.addView(sectionTitle("关于 QuantumLink Pro", "面向手表应用的开放互联工具。当前版本 2.0.2"));
         githubStatus=label("尚未检查更新",14);settingsPage.addView(githubStatus);
         githubCheck=button("检查 GitHub 更新",()->checkGithub(true));settingsPage.addView(githubCheck);
         settingsPage.addView(button("DLC 管理", () -> openDlc("", new org.json.JSONArray())));
         settingsPage.addView(button("使用前必读！！！",()->showGuide(false)));
         MaterialButton githubProject=button("GitHub 开源项目", () -> {
-            Intent browser = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://github.com/yingnya/QuantumLink"));
-            if (browser.resolveActivity(getPackageManager()) != null) startActivity(browser);
+            openGithubLink(GithubUpdate.REPO);
         });
         githubProject.setIconResource(R.drawable.ic_github);
         githubProject.setIconSize(dp(18));
@@ -419,6 +419,40 @@ public final class MainActivity extends AppCompatActivity {
             .setCancelable(!required).setPositiveButton("我已阅读",(d,w)->preferences.edit().putBoolean("importantGuide113",true).apply()).show();
     }
 
+    private void openGithubLink(String address) {
+        if (!BrowserLinks.allowed(address)) {
+            new MaterialAlertDialogBuilder(this).setTitle("链接无法打开")
+                .setMessage("无法验证该 GitHub 链接，请重新检查更新。")
+                .setPositiveButton("确定",null).show();
+            return;
+        }
+        Intent browser=new Intent(Intent.ACTION_VIEW,Uri.parse(address));
+        browser.addCategory(Intent.CATEGORY_BROWSABLE);
+        try {
+            // Android 11+ package visibility can hide web handlers from resolveActivity.
+            // Launch the implicit intent directly; Android handles the default browser/resolver.
+            startActivity(browser);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            showBrowserFallback(address);
+        }
+    }
+
+    private void showBrowserFallback(String address) {
+        new MaterialAlertDialogBuilder(this).setTitle("无法打开浏览器")
+            .setMessage("没有可用的网页打开方式，或系统限制了启动。请检查默认浏览器，或复制链接后在浏览器中打开：\n\n"+address)
+            .setNegativeButton("关闭",null).setPositiveButton("复制链接",(d,w)->{
+                try {
+                    ClipboardManager clipboard=getSystemService(ClipboardManager.class);
+                    if(clipboard==null)throw new IllegalStateException("Clipboard unavailable");
+                    clipboard.setPrimaryClip(ClipData.newPlainText("GitHub 链接",address));
+                    Toast.makeText(this,"链接已复制",Toast.LENGTH_SHORT).show();
+                } catch (RuntimeException e) {
+                    new MaterialAlertDialogBuilder(this).setTitle("无法复制链接").setMessage(address)
+                        .setPositiveButton("确定",null).show();
+                }
+            }).show();
+    }
+
     private void checkGithub(boolean manual) {
         if(checkingUpdate)return;
         long now=System.currentTimeMillis();
@@ -435,10 +469,7 @@ public final class MainActivity extends AppCompatActivity {
                 githubStatus.setText(info);
                 if(manual && result.state==GithubUpdate.State.NEWER)
                     new MaterialAlertDialogBuilder(this).setTitle(info).setMessage("在浏览器中打开 GitHub 发布的 APK 下载链接，不会自动安装。")
-                    .setNegativeButton("稍后",null).setPositiveButton("浏览器下载",(d,w)->{
-                        Intent browser=new Intent(Intent.ACTION_VIEW,Uri.parse(result.apkUrl));
-                        if(browser.resolveActivity(getPackageManager())!=null)startActivity(browser);
-                    }).show();
+                    .setNegativeButton("稍后",null).setPositiveButton("浏览器下载",(d,w)->openGithubLink(result.apkUrl)).show();
             });
         },"GitHub release check").start();
     }

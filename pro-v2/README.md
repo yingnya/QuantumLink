@@ -1,3 +1,7 @@
+# QuantumLink Pro 2.0.2
+
+修复 Android 11+ 部分设备点击 GitHub 或浏览器下载无响应的问题；失败时可手动复制链接。详见 [VERSION-2.0.2.md](VERSION-2.0.2.md)。
+
 # QuantumLink Pro 2.0.1
 
 自动连接当前选定应用上次成功的手表、一次明确陈旧凭据重连，扩展内可直接选择声明兼容的手表应用。正式应用身份与既有扩展数据保持隔离，未预装 QLDLC。详见 [VERSION-2.0.1.md](VERSION-2.0.1.md)。
