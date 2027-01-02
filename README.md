@@ -6,15 +6,15 @@
 
 **QuantStrato（量子平流）开发的手机与轻鸿蒙手表通用表单通信工具。**
 
-## 最新正式发布：QuantumLink Pro 2.0（v2.0.1）
+## 最新正式发布：QuantumLink Pro 2.0（v2.0.2）
 
-- **[下载 Android APK（v2.0.1）](https://github.com/yingnya/QuantumLink/releases/download/v2.0.1/QuantumLink-Pro-Android-v2.0.1.apk)**
-- [Release 发布说明与其他下载](https://github.com/yingnya/QuantumLink/releases/tag/v2.0.1)
-- [下载对应完整源码 ZIP 与 Codex 交接文档](https://github.com/yingnya/QuantumLink/releases/download/v2.0.1/QuantumLink-Pro-2.0.1-official-source.zip)
+- **[下载 Android APK（v2.0.2）](https://github.com/yingnya/QuantumLink/releases/download/v2.0.2/QuantumLink-Pro-Android-v2.0.2.apk)**
+- [Release 发布说明与其他下载](https://github.com/yingnya/QuantumLink/releases/tag/v2.0.2)
+- [下载对应完整源码 ZIP 与 Codex 交接文档](https://github.com/yingnya/QuantumLink/releases/download/v2.0.2/QuantumLink-Pro-2.0.2-official-source.zip)
 - [当前 Android 源码](pro-v2/android/) · [详细接入及维护交接](pro-v2/CODEX_HANDOFF.md)
 
 > [!IMPORTANT]
-> 2.0 正式版新增 QLDLC 扩展框架、自动连接、明确失效凭据的单次自动重连，以及扩展内选择应用。默认不预装任何 DLC，按需下载或导入。
+> 2.0 正式版新增 QLDLC 扩展框架、自动连接、明确失效凭据的单次自动重连，以及扩展内选择应用。默认不预装任何 DLC，按需下载或导入。2.0.2 修复 GitHub 和浏览器下载按钮无响应，并提供复制链接回退。
 
 ### 官方扩展
 - **[下载量子备忘录 QLDLC 1.0.1](https://github.com/yingnya/QuantumLink/releases/download/dlc-quantstrato.memo-v1.0.1/quantstrato.memo-1.0.1.qldlc)**（需要 QuantumLink Pro 2.0.1+）
@@ -30,7 +30,7 @@ QuantumLink Pro 让手表开发者定义表单和生成协议二维码，Android
 ### 适用设备
 
 - Android 7.0/API 24 及以上（目标 SDK 34），需要系统蓝牙及相应权限。安装包名 `com.quantstrato.linkpro`，与普通版不同。
-- 手表为支持相应接口和应用的 Huawei Lite Wearable 圆屏设备，API6。开发者已反馈 WATCH GT3 真机测试 v1.1.5 完全成功（2.0.1 已完成主机测试及签名验证，本版真机复验待进行）；其他具体型号和系统版本仍需验证。
+- 手表为支持相应接口和应用的 Huawei Lite Wearable 圆屏设备，API6。开发者已反馈 WATCH GT3 真机测试 v1.1.5 完全成功（2.0.2 已完成主机测试及签名验证，本版真机复验待进行）；其他具体型号和系统版本仍需验证。
 - 本次只发布 Android APK 和对应源码；不含已签个人 HAP、任何签名私钥或设备 Profile。
 
 ### Pro 功能
@@ -59,7 +59,7 @@ QuantumLink Pro 让手表开发者定义表单和生成协议二维码，Android
 - [原手表示例工程](watch/README.md)
 - [第三方开源说明](THIRD_PARTY_NOTICES.md) · [贡献者](CONTRIBUTORS.md)
 
-Pro 构建：JDK17、Gradle8.10.2、AGP8.6.1、Android SDK34，`gradle -p pro-v2/android :app:assembleDebug`。已通过自动连接、凭据隔离、DLC 签名与布局等主机回归测试；真机测试仍需进行。签名安装包的 SHA-256：`bd7c0656364447f0f6ea5386fb5955014f5b63da7fd20e8947ac63af3f85a4f9`。源码 ZIP SHA-256：`8e8395ec13181f949e58d657ce34cef8ee17395376b8299a0b5afdab760f4e67`。
+Pro 构建：JDK17、Gradle8.10.2、AGP8.6.1、Android SDK34，`gradle -p pro-v2/android :app:assembleDebug`。已通过自动连接、凭据隔离、DLC 签名与布局等主机回归测试；真机测试仍需进行。签名安装包的 SHA-256：`fa8c2152089aac3b2cd16dae12eba575c5f8cab45b4a0b555af1d71797d04889`。源码 ZIP SHA-256：`7dd9c09a56627fceb358226c090b2a2dcc87cf7f29b00cc280e02f12eaa06441`。
 
 ## 开源许可证
 
