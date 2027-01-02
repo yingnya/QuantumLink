@@ -9,6 +9,7 @@
 ## 最新正式发布：QuantumLink Pro 2.0（v2.0.2）
 
 - **[下载 Android APK（v2.0.2）](https://github.com/yingnya/QuantumLink/releases/download/v2.0.2/QuantumLink-Pro-Android-v2.0.2.apk)**
+- **[国内蓝奏云下载](https://wwavl.lanzn.com/ipkLw4lidabi)**（密码：`473u`，GitHub 访问较慢时可使用）
 - [Release 发布说明与其他下载](https://github.com/yingnya/QuantumLink/releases/tag/v2.0.2)
 - [下载对应完整源码 ZIP 与 Codex 交接文档](https://github.com/yingnya/QuantumLink/releases/download/v2.0.2/QuantumLink-Pro-2.0.2-official-source.zip)
 - [当前 Android 源码](pro-v2/android/) · [详细接入及维护交接](pro-v2/CODEX_HANDOFF.md)
