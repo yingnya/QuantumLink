@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "packages": [
+    {
+      "id": "quantstrato.memo",
+      "name": "量子备忘录",
+      "version": "1.0.1",
+      "minHost": "2.0.1",
+      "engine": "1.0.0",
+      "size": 5931,
+      "sha256": "a024ac76a0b1fc99ed4fc22b49a514c1aa62e39d16651260aec24c2e293dcaef",
+      "signature": "MEUCIBBt81CHo1cjWpCMc9RVpVovSClr9W7zJS8W5bjNW0GZAiEAtdikyKTd9Ncuo50lt0AEMGtcpAGcZyeLGZDz0YOXVlc=",
+      "emoji": "📝",
+      "tag": "dlc-quantstrato.memo-v1.0.1"
+    }
+  ]
+}

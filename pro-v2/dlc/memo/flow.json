@@ -1,0 +1,1 @@
+{"new":["create_record"],"pull":["pull_records"],"push":["batch_sync"],"import":["import_records"],"export":["export_records"],"file":["watch_file"]}

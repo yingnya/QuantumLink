@@ -1,0 +1,1 @@
+{"id":"quantstrato.memo","name":"量子备忘录","author":"QuantStrato","emoji":"📝","version":"1.0.1","minHost":"2.0.1","engine":"1.0.0","protocolVersion":"1.0.0","permissions":["cache","documents","watch_sync","watch_file"],"protocols":["memo.records.v1"],"dependencies":[],"model":"model.json","ui":"ui.json","workflow":"flow.json","icon":"icon.png"}

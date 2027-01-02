@@ -1,0 +1,1 @@
+{"title":"量子备忘录","actions":[{"label":"新建备忘录","run":"new"},{"label":"从手表读取全部","run":"pull","protocol":"memo.records.v1"},{"label":"同步到手表","run":"push","protocol":"memo.records.v1"},{"label":"导入 JSON","run":"import"},{"label":"导出 JSON","run":"export"},{"label":"发送文件","run":"file"}]}

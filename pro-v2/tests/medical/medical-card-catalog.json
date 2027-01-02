@@ -1,0 +1,98 @@
+{
+  "frames": [
+    "QLP1:561ce3a1a8448559:1:5:QL1:{\"v\":2,\"app\":\"com.quantstrato.textprobe\",\"appName\":\"医疗急救卡\",\"name\":\"完整急救卡\",\"direction\":\"receive\",\"type",
+    "QLP1:561ce3a1a8448559:2:5:\":\"medical.card\",\"fields\":[[\"name\",\"姓名\",\"s\",18],[\"sex\",\"性别\",\"s\",2],[\"blood\",\"血型\",\"s\",4],[\"allergy\",\"过敏信息\"",
+    "QLP1:561ce3a1a8448559:3:5:,\"s\",40],[\"conditions\",\"疾病病史\",\"s\",40],[\"medication\",\"当前用药\",\"s\",40],[\"notes\",\"急救备注\",\"s\",40],[\"contact\"",
+    "QLP1:561ce3a1a8448559:4:5:,\"联系人1姓名\",\"s\",18],[\"phone\",\"联系人1电话\",\"s\",24],[\"relation\",\"联系人1关系\",\"s\",12],[\"contact2\",\"联系人",
+    "QLP1:561ce3a1a8448559:5:5:2姓名\",\"s\",18],[\"phone2\",\"联系人2电话\",\"s\",24],[\"relation2\",\"联系人2关系\",\"s\",12]],\"maxBytes\":1200}"
+  ],
+  "schema": {
+    "v": 2,
+    "app": "com.quantstrato.textprobe",
+    "appName": "医疗急救卡",
+    "name": "完整急救卡",
+    "direction": "receive",
+    "type": "medical.card",
+    "fields": [
+      [
+        "name",
+        "姓名",
+        "s",
+        18
+      ],
+      [
+        "sex",
+        "性别",
+        "s",
+        2
+      ],
+      [
+        "blood",
+        "血型",
+        "s",
+        4
+      ],
+      [
+        "allergy",
+        "过敏信息",
+        "s",
+        40
+      ],
+      [
+        "conditions",
+        "疾病病史",
+        "s",
+        40
+      ],
+      [
+        "medication",
+        "当前用药",
+        "s",
+        40
+      ],
+      [
+        "notes",
+        "急救备注",
+        "s",
+        40
+      ],
+      [
+        "contact",
+        "联系人1姓名",
+        "s",
+        18
+      ],
+      [
+        "phone",
+        "联系人1电话",
+        "s",
+        24
+      ],
+      [
+        "relation",
+        "联系人1关系",
+        "s",
+        12
+      ],
+      [
+        "contact2",
+        "联系人2姓名",
+        "s",
+        18
+      ],
+      [
+        "phone2",
+        "联系人2电话",
+        "s",
+        24
+      ],
+      [
+        "relation2",
+        "联系人2关系",
+        "s",
+        12
+      ]
+    ],
+    "maxBytes": 1200
+  }
+}

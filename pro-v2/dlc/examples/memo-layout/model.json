@@ -1,0 +1,1 @@
+{"titleField":"title","fields":[{"key":"title","label":"标题","type":"text","maxBytes":180},{"key":"body","label":"正文","type":"text","maxBytes":1600}]}

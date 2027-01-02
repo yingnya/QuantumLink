@@ -1,0 +1,35 @@
+<div class="page">
+  <div class="panel" if="{{listPage}}">
+    <text class="title">量子备忘录</text>
+    <text class="entry" onclick="openNote">{{item}}</text>
+    <text class="action" if="{{hasItem}}" onclick="nextItem">下一条</text>
+    <text class="action" onclick="newNote">新建</text>
+    <text class="action" onclick="showSync">同步</text>
+  </div>
+  <div class="panel" if="{{syncPage}}">
+    <text class="title">备忘录同步</text>
+    <div class="quiet"><qrcode class="qr" type="rect" value="{{qr}}"></qrcode></div>
+    <text class="action" onclick="nextQr">下一张 {{qrNum}}</text>
+    <text class="status">{{status}}</text>
+    <text class="action" onclick="showList">返回</text>
+  </div>
+  <div class="panel" if="{{readPage}}">
+    <text class="line">{{row1}}</text><text class="line">{{row2}}</text>
+    <text class="line">{{row3}}</text><text class="line">{{row4}}</text>
+    <text class="action" onclick="nextPage">下一页 {{pageNum}}</text>
+    <text class="action" onclick="startEdit">编辑</text>
+    <text class="action" if="{{showDelete}}" onclick="askDelete">删除</text>
+    <text class="action" if="{{confirmDelete}}" onclick="eraseNote">确认删除</text>
+    <text class="action" onclick="showList">返回</text>
+  </div>
+  <div class="panel" if="{{editPage}}">
+    <text class="action" onclick="switchField">切换字段 · {{field}}</text>
+    <text class="entry">{{editValue}}</text>
+    <div class="keys"><text class="action" onclick="prevChar">‹</text>
+      <text class="action" onclick="addChar">添加 {{character}}</text>
+      <text class="action" onclick="nextChar">›</text></div>
+    <text class="action" onclick="erase">退格</text>
+    <text class="action" onclick="save">保存</text>
+    <text class="action" onclick="showList">取消</text>
+  </div>
+</div>

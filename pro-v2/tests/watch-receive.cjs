@@ -1,0 +1,21 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const root = __dirname + '/../watch/entry/src/main/js/default/common/';
+const load = file => vm.runInNewContext(
+  fs.readFileSync(root + file, 'utf8').replace('export default', 'module ='), {module:null});
+const catalog = load('Protocols.js');
+const receiver = load('Receive.js');
+const frames = fs.readFileSync(process.argv[2], 'utf8').trim().split('\n').map(JSON.parse);
+const shown = [];
+const receive = receiver.create(catalog, value => shown.push(value), () => 1000);
+assert(frames.length > 1);
+assert.equal(receive(frames[1]).ok, false);
+for (const frame of frames) assert.equal(receive(frame).ok, true);
+assert.equal(receive(frames.at(-1)).ok, true);
+assert.equal(shown.length, 1);
+assert.match(shown[0].fields.join(' · '), /今天参加同步测试😀/);
+const retry = receiver.create(catalog, () => {}, () => 1000);
+assert.equal(retry({...frames[0], id:987}).ok, true);
+for (const frame of frames) assert.equal(retry(frame).ok, true);
+console.log('PASS: Java encoded parts received and displayed once by watch JS');
