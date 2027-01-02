@@ -18,6 +18,7 @@
 > 2.0 正式版新增 QLDLC 扩展框架、自动连接、明确失效凭据的单次自动重连，以及扩展内选择应用。默认不预装任何 DLC，按需下载或导入。2.0.2 修复 GitHub 和浏览器下载按钮无响应，并提供复制链接回退。
 
 ### 官方扩展
+- **[国内蓝奏云 QLDLC 扩展下载专区](https://wwavl.lanzn.com/b00eherwxe)**（密码：`gozb`，后续 QLDLC 扩展也将在此汇总）
 - **[下载量子备忘录 QLDLC 1.0.1](https://github.com/yingnya/QuantumLink/releases/download/dlc-quantstrato.memo-v1.0.1/quantstrato.memo-1.0.1.qldlc)**（需要 QuantumLink Pro 2.0.1+）
 - [量子备忘录项目及使用说明](https://github.com/yingnya/QuantumMemo)
 - [官方扩展目录](https://github.com/yingnya/QuantumLink/releases/tag/dlc-index) · [DLC 开发接入](pro-v2/DLC开发接入.md) · [DLC 布局规范](pro-v2/DLC布局规范.md) · [宿主 API](pro-v2/DLC宿主API.md)
