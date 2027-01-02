@@ -6,12 +6,21 @@
 
 **QuantStrato（量子平流）开发的手机与轻鸿蒙手表通用表单通信工具。**
 
-## 最新正式发布：QuantumLink Pro v1.1.6
+## 最新正式发布：QuantumLink Pro 2.0（v2.0.1）
 
-- **[下载 Android APK（v1.1.6）](https://github.com/yingnya/QuantumLink/releases/download/v1.1.6/QuantumLink-Pro-Android-v1.1.6-linkpro.apk)**
-- [Release 发布说明与其他下载](https://github.com/yingnya/QuantumLink/releases/tag/v1.1.6)
-- [下载对应完整源码 ZIP 与 Codex 交接文档](https://github.com/yingnya/QuantumLink/releases/download/v1.1.6/QuantumLink-Pro-Android-1.1.6-Codex-Handoff.zip)
-- [当前 Android 源码](pro/android/) · [详细接入及维护交接](pro/CODEX_HANDOFF.md)
+- **[下载 Android APK（v2.0.1）](https://github.com/yingnya/QuantumLink/releases/download/v2.0.1/QuantumLink-Pro-Android-v2.0.1.apk)**
+- [Release 发布说明与其他下载](https://github.com/yingnya/QuantumLink/releases/tag/v2.0.1)
+- [下载对应完整源码 ZIP 与 Codex 交接文档](https://github.com/yingnya/QuantumLink/releases/download/v2.0.1/QuantumLink-Pro-2.0.1-official-source.zip)
+- [当前 Android 源码](pro-v2/android/) · [详细接入及维护交接](pro-v2/CODEX_HANDOFF.md)
+
+> [!IMPORTANT]
+> 2.0 正式版新增 QLDLC 扩展框架、自动连接、明确失效凭据的单次自动重连，以及扩展内选择应用。默认不预装任何 DLC，按需下载或导入。
+
+### 官方扩展
+- **[下载量子备忘录 QLDLC 1.0.1](https://github.com/yingnya/QuantumLink/releases/download/dlc-quantstrato.memo-v1.0.1/quantstrato.memo-1.0.1.qldlc)**（需要 QuantumLink Pro 2.0.1+）
+- [量子备忘录项目及使用说明](https://github.com/yingnya/QuantumMemo)
+- [官方扩展目录](https://github.com/yingnya/QuantumLink/releases/tag/dlc-index) · [DLC 开发接入](pro-v2/DLC开发接入.md) · [DLC 布局规范](pro-v2/DLC布局规范.md) · [宿主 API](pro-v2/DLC宿主API.md)
+- [旧版 1.1.6（非 DLC）](https://github.com/yingnya/QuantumLink/releases/tag/v1.1.6) 原源码保留于 `pro/`。
 
 QuantumLink Pro 让手表开发者定义表单和生成协议二维码，Android 扫描后自动生成输入界面。应用可使用经典蓝牙 RFCOMM 认证与加密通道，双向收发数据；支持保存多个应用、独立身份和表单，按应用选择设备连接，不需要每个应用单独开发一个 Android 客户端。
 
@@ -21,7 +30,7 @@ QuantumLink Pro 让手表开发者定义表单和生成协议二维码，Android
 ### 适用设备
 
 - Android 7.0/API 24 及以上（目标 SDK 34），需要系统蓝牙及相应权限。安装包名 `com.quantstrato.linkpro`，与普通版不同。
-- 手表为支持相应接口和应用的 Huawei Lite Wearable 圆屏设备，API6。开发者已反馈 WATCH GT3 真机测试 v1.1.5 完全成功（1.1.6 为目录保护修复，真机复验待进行）；其他具体型号和系统版本仍需验证。
+- 手表为支持相应接口和应用的 Huawei Lite Wearable 圆屏设备，API6。开发者已反馈 WATCH GT3 真机测试 v1.1.5 完全成功（2.0.1 已完成主机测试及签名验证，本版真机复验待进行）；其他具体型号和系统版本仍需验证。
 - 本次只发布 Android APK 和对应源码；不含已签个人 HAP、任何签名私钥或设备 Profile。
 
 ### Pro 功能
@@ -38,19 +47,19 @@ QuantumLink Pro 让手表开发者定义表单和生成协议二维码，Android
 1. 系统蓝牙配对，打开手表上的相应应用同步页面并保持常亮。
 2. 扫描该应用的完整协议二维码；两个方向分别导入。手机最多保存64份协议（按包名归为独立卡片），每份可用五张二维码。
 3. 设备页选择应用→配置当前应用身份：选择实际安装的已签 HAP 或手填对应公开指纹。通常可在手机内部存储的 `haps` 文件夹查找，找不到应检查腕连安装后自动删除安装包选项；若已删除，重新构建签名并安装同一个新 HAP，再导入。
-4. 明确选择已配对手表。认证通过并收到匹配 `ql_hello_ack` 后，才发送表单或请求读取现值。正常 PIN 根据手表提示确认；不要重置手表。
+4. 首次选择已配对手表，后续自动连接该应用上次成功连接的设备。明确旧凭据失效时仅清除本应用对应凭据并重试一次。认证通过并收到匹配 `ql_hello_ack` 后，才发送表单或请求读取现值。正常 PIN 根据手表提示确认；不要重置手表。
 5. 用户可以在设置中开启自动测速；仅适配支持测速的应用，不支持可能拖慢连接速度。文件和读取整表等功能均为对端可选能力。
 
 ## 源码与接入
 
-当前对应正式版本 Android 工程位于 **[pro/android/](pro/android/)**。仓库根部原 `android/`（1.0.0）、`watch/`（0.3.0）、原测试和历史开发资料保留为旧示例。旧表端示例不是最新版 Pro 的完整配套实现，不自动获得15字段、2048B、整表读取、文件或测速能力；请按实际示例代码验证。
+当前对应正式版本 Android 工程位于 **[pro-v2/android/](pro-v2/android/)**。旧 1.1.6 源码保留于 `pro/`。仓库根部原 `android/`（1.0.0）、`watch/`（0.3.0）、原测试和历史开发资料保留为旧示例。旧表端示例不是最新版 Pro 的完整配套实现，不自动获得15字段、2048B、整表读取、文件或测速能力；请按实际示例代码验证。
 
-- [Pro 接入与协议说明](INTEGRATION.md)（含与旧表端的兼容限制）
-- [Pro 详细源码、编译、协议及故障排查](pro/CODEX_HANDOFF.md)
+- [Pro 接入与协议说明](pro-v2/INTEGRATION.md)（含与旧表端的兼容限制）
+- [Pro 详细源码、编译、协议及故障排查](pro-v2/CODEX_HANDOFF.md)
 - [原手表示例工程](watch/README.md)
 - [第三方开源说明](THIRD_PARTY_NOTICES.md) · [贡献者](CONTRIBUTORS.md)
 
-Pro 构建：JDK17、Gradle8.10.2、AGP8.6.1、Android SDK34，`gradle -p pro/android :app:assembleDebug`。已验证 210 项 host/UI 检查（原193项+17项目录保护）；详见交接文档，真实设备测试与主机测试应分别标明。签名安装包的 SHA-256：`b34ba0b276dcb27cedd8ad30aec488f06d0b82ab95a9cef7fc6868a5c28c30ec`。源码 ZIP SHA-256：`268749aaf6a47907d343e3aea1782fdfb0089777496552e0f3bc74983268e0ec`。
+Pro 构建：JDK17、Gradle8.10.2、AGP8.6.1、Android SDK34，`gradle -p pro-v2/android :app:assembleDebug`。已通过自动连接、凭据隔离、DLC 签名与布局等主机回归测试；真机测试仍需进行。签名安装包的 SHA-256：`bd7c0656364447f0f6ea5386fb5955014f5b63da7fd20e8947ac63af3f85a4f9`。源码 ZIP SHA-256：`8e8395ec13181f949e58d657ce34cef8ee17395376b8299a0b5afdab760f4e67`。
 
 ## 开源许可证
 
